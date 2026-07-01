@@ -1,5 +1,12 @@
 import 'package:get/get.dart';
 
+import '../../features/auth/presentation/controllers/boutique_selector_controller.dart';
+import '../../features/auth/presentation/controllers/login_controller.dart';
+import '../../features/auth/presentation/controllers/mobile_session_controller.dart';
+import '../../features/auth/presentation/controllers/splash_controller.dart';
+import '../../features/auth/presentation/pages/boutique_selector_page.dart';
+import '../../features/auth/presentation/pages/login_page.dart';
+import '../../features/auth/presentation/pages/splash_page.dart';
 import '../../features/catalog/data/repositories/catalog_repository.dart';
 import '../../features/catalog/presentation/controllers/catalog_controller.dart';
 import '../../features/dashboard/data/repositories/dashboard_repository.dart';
@@ -17,10 +24,31 @@ import 'app_routes.dart';
 class AppPages {
   static final routes = <GetPage<dynamic>>[
     GetPage(
+      name: AppRoutes.splash,
+      page: SplashPage.new,
+      binding: BindingsBuilder(() {
+        Get.put(SplashController(Get.find<MobileSessionController>()));
+      }),
+    ),
+    GetPage(
+      name: AppRoutes.login,
+      page: LoginPage.new,
+      binding: BindingsBuilder(() {
+        Get.put(LoginController(Get.find<MobileSessionController>()));
+      }),
+    ),
+    GetPage(
+      name: AppRoutes.boutiqueSelector,
+      page: BoutiqueSelectorPage.new,
+      binding: BindingsBuilder(() {
+        Get.put(BoutiqueSelectorController(Get.find<MobileSessionController>()));
+      }),
+    ),
+    GetPage(
       name: AppRoutes.home,
       page: HomeShellPage.new,
       binding: BindingsBuilder(() {
-        Get.lazyPut(HomeController.new);
+        Get.lazyPut(() => HomeController(Get.find<MobileSessionController>()));
         Get.lazyPut(
           () => DashboardController(Get.find<DashboardRepository>()),
           fenix: true,

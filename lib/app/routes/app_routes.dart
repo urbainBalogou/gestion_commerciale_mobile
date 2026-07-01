@@ -1,5 +1,8 @@
 abstract class AppRoutes {
-  static const home = '/';
+  static const splash = '/';
+  static const login = '/login';
+  static const boutiqueSelector = '/boutiques';
+  static const home = '/home';
   static const createSale = '/sales/create';
   static const saleDetail = '/sales/:id';
 

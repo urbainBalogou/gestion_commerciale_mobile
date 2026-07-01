@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 
 import '../config/app_config.dart';
@@ -10,11 +11,16 @@ class ApiClient {
     _client.httpClient.defaultContentType = 'application/json; charset=utf-8';
     _client.httpClient.addRequestModifier<dynamic>((request) {
       request.headers['Accept'] = 'application/json';
+      if (_bearerToken != null && _bearerToken!.isNotEmpty) {
+        request.headers['Authorization'] = 'Bearer $_bearerToken';
+      }
       return request;
     });
   }
 
   final GetConnect _client = GetConnect();
+  String? _bearerToken;
+  VoidCallback? onUnauthorized;
 
   Future<Map<String, dynamic>> getMap(
     String endpoint, {
@@ -39,6 +45,10 @@ class ApiClient {
 
   Map<String, dynamic> _asMap(Response<dynamic> response) {
     if (response.hasError) {
+      if (response.statusCode == 401) {
+        onUnauthorized?.call();
+      }
+
       throw ApiException(_messageFromResponse(response), statusCode: response.statusCode);
     }
 
@@ -93,5 +103,9 @@ class ApiClient {
 
   String _sanitizeBaseUrl(String url) {
     return url.endsWith('/') ? url.substring(0, url.length - 1) : url;
+  }
+
+  void setBearerToken(String? token) {
+    _bearerToken = token;
   }
 }

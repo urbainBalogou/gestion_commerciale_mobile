@@ -55,7 +55,7 @@ class HomeShellPage extends GetView<HomeController> {
                         ),
                         const SizedBox(height: 6),
                         Text(
-                          controller.subtitle,
+                          '${controller.currentBoutiqueName}  •  ${controller.subtitle}',
                           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                                 color: Colors.white.withValues(alpha: 0.82),
                               ),
@@ -63,16 +63,65 @@ class HomeShellPage extends GetView<HomeController> {
                       ],
                     ),
                   ),
-                  Container(
-                    width: 44,
-                    height: 44,
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.14),
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: const Icon(
-                      Icons.storefront_rounded,
-                      color: Colors.white,
+                  PopupMenuButton<String>(
+                    onSelected: (value) {
+                      switch (value) {
+                        case 'boutiques':
+                          controller.openBoutiqueSelector();
+                          break;
+                        case 'logout':
+                          controller.logout();
+                          break;
+                      }
+                    },
+                    color: AppColors.surface,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+                    itemBuilder: (context) => const [
+                      PopupMenuItem<String>(
+                        value: 'boutiques',
+                        child: ListTile(
+                          dense: true,
+                          contentPadding: EdgeInsets.zero,
+                          leading: Icon(Icons.store_mall_directory_outlined),
+                          title: Text('Changer de boutique'),
+                        ),
+                      ),
+                      PopupMenuItem<String>(
+                        value: 'logout',
+                        child: ListTile(
+                          dense: true,
+                          contentPadding: EdgeInsets.zero,
+                          leading: Icon(Icons.logout_rounded),
+                          title: Text('Se deconnecter'),
+                        ),
+                      ),
+                    ],
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.14),
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(
+                            Icons.storefront_rounded,
+                            color: Colors.white,
+                          ),
+                          const SizedBox(width: 8),
+                          ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 110),
+                            child: Text(
+                              controller.currentBoutiqueName,
+                              overflow: TextOverflow.ellipsis,
+                              style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                                    color: Colors.white,
+                                  ),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ],

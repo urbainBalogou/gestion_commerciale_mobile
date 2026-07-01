@@ -16,7 +16,7 @@ class CommerceMobileApp extends StatelessWidget {
       title: AppConfig.appName,
       debugShowCheckedModeBanner: false,
       initialBinding: InitialBinding(),
-      initialRoute: AppRoutes.home,
+      initialRoute: AppRoutes.splash,
       getPages: AppPages.routes,
       theme: AppTheme.light(),
       defaultTransition: Transition.cupertino,
