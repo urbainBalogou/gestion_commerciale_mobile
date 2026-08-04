@@ -90,13 +90,30 @@ class ApiClient {
     return 'Impossible de contacter le serveur.';
   }
 
+  /// Uri n'accepte que des chaines en parametres de requete : un bool ou un
+  /// int brut fait planter la construction de l'URL. On convertit donc tout
+  /// en String, en ecartant les valeurs nulles ou vides.
   Map<String, dynamic>? _compactQuery(Map<String, dynamic>? query) {
     if (query == null) {
       return null;
     }
 
-    final compacted = Map<String, dynamic>.from(query)
-      ..removeWhere((key, value) => value == null || value.toString().isEmpty);
+    final compacted = <String, String>{};
+
+    query.forEach((key, value) {
+      if (value == null) {
+        return;
+      }
+
+      // Laravel interprete "1"/"0" comme des booleens (request->boolean()).
+      final text = value is bool ? (value ? '1' : '0') : value.toString();
+
+      if (text.isEmpty) {
+        return;
+      }
+
+      compacted[key] = text;
+    });
 
     return compacted.isEmpty ? null : compacted;
   }

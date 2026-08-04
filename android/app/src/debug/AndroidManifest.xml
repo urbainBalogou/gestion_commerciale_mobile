@@ -4,4 +4,10 @@
          to allow setting breakpoints, to provide hot reload, etc.
     -->
     <uses-permission android:name="android.permission.INTERNET"/>
+
+    <!-- En développement, l'API tourne en HTTP simple sur le réseau local
+         (php artisan serve). Android 9+ bloque le trafic non chiffré par
+         défaut : on l'autorise uniquement pour les builds de debug, jamais
+         en production. -->
+    <application android:usesCleartextTraffic="true" />
 </manifest>

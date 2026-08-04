@@ -33,6 +33,9 @@ class DashboardController extends GetxController {
       );
     } on ApiException catch (error) {
       errorMessage.value = error.message;
+    } catch (error) {
+      // Filet de securite : une erreur inattendue doit rester visible.
+      errorMessage.value = 'Impossible de charger le tableau de bord : $error';
     } finally {
       isLoading.value = false;
     }

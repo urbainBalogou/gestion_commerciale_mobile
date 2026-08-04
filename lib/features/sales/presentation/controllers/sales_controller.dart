@@ -44,6 +44,9 @@ class SalesController extends GetxController {
       sales.assignAll(result);
     } on ApiException catch (error) {
       errorMessage.value = error.message;
+    } catch (error) {
+      // Filet de securite : une erreur inattendue doit rester visible.
+      errorMessage.value = 'Impossible de charger les ventes : $error';
     } finally {
       isLoading.value = false;
     }

@@ -37,6 +37,10 @@ class CatalogController extends GetxController {
       clients.assignAll(values[1] as List<ClientModel>);
     } on ApiException catch (error) {
       errorMessage.value = error.message;
+    } catch (error) {
+      // Sans ce filet, toute erreur inattendue laisserait un ecran vide
+      // sans le moindre message, comme si le catalogue etait vraiment vide.
+      errorMessage.value = 'Impossible de charger le catalogue : $error';
     } finally {
       isLoading.value = false;
     }

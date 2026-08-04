@@ -41,7 +41,9 @@ class AppPages {
       name: AppRoutes.boutiqueSelector,
       page: BoutiqueSelectorPage.new,
       binding: BindingsBuilder(() {
-        Get.put(BoutiqueSelectorController(Get.find<MobileSessionController>()));
+        Get.put(
+          BoutiqueSelectorController(Get.find<MobileSessionController>()),
+        );
       }),
     ),
     GetPage(

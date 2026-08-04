@@ -206,7 +206,7 @@ class TopProductModel {
     required this.prixVente,
     required this.quantiteVendue,
     required this.chiffreAffaires,
-    this.couleur,
+    this.categorie,
     this.reference,
   });
 
@@ -217,7 +217,7 @@ class TopProductModel {
   final double prixVente;
   final int quantiteVendue;
   final double chiffreAffaires;
-  final String? couleur;
+  final String? categorie;
   final String? reference;
 
   factory TopProductModel.fromJson(Map<String, dynamic> json) {
@@ -229,7 +229,7 @@ class TopProductModel {
       prixVente: asDouble(json['prix_vente']),
       quantiteVendue: asInt(json['quantite_vendue']),
       chiffreAffaires: asDouble(json['chiffre_affaires']),
-      couleur: asString(json['couleur']).isEmpty ? null : asString(json['couleur']),
+      categorie: asString(json['categorie']).isEmpty ? null : asString(json['categorie']),
       reference: asString(json['reference']).isEmpty ? null : asString(json['reference']),
     );
   }

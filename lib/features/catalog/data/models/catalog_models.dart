@@ -35,12 +35,11 @@ class ProductModel {
   ProductModel({
     required this.id,
     required this.nom,
-    required this.marque,
-    required this.modele,
-    required this.stockage,
-    required this.couleur,
+    required this.categorie,
+    required this.unite,
     required this.reference,
-    required this.etat,
+    required this.caracteristiques,
+    required this.resume,
     required this.prixAchat,
     required this.prixVente,
     required this.stock,
@@ -52,12 +51,11 @@ class ProductModel {
 
   final int id;
   final String nom;
-  final String marque;
-  final String modele;
-  final String? stockage;
-  final String? couleur;
+  final String? categorie;
+  final String unite;
   final String? reference;
-  final String etat;
+  final Map<String, dynamic> caracteristiques;
+  final String resume;
   final double prixAchat;
   final double prixVente;
   final int stock;
@@ -70,12 +68,13 @@ class ProductModel {
     return ProductModel(
       id: asInt(json['id']),
       nom: asString(json['nom']),
-      marque: asString(json['marque']),
-      modele: asString(json['modele']),
-      stockage: asString(json['stockage']).isEmpty ? null : asString(json['stockage']),
-      couleur: asString(json['couleur']).isEmpty ? null : asString(json['couleur']),
+      categorie: asString(json['categorie']).isEmpty ? null : asString(json['categorie']),
+      unite: asString(json['unite']),
       reference: asString(json['reference']).isEmpty ? null : asString(json['reference']),
-      etat: asString(json['etat']),
+      caracteristiques: json['caracteristiques'] is Map
+          ? Map<String, dynamic>.from(json['caracteristiques'] as Map)
+          : const {},
+      resume: asString(json['resume']),
       prixAchat: asDouble(json['prix_achat']),
       prixVente: asDouble(json['prix_vente']),
       stock: asInt(json['stock']),

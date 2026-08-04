@@ -45,5 +45,13 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<!-- L'API de développement tourne en HTTP simple sur le réseau local.
+	     NSAllowsLocalNetworking lève la restriction pour les seules adresses
+	     du réseau local : tout le reste du trafic reste soumis à ATS. -->
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
 </dict>
 </plist>

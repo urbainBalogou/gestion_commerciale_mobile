@@ -1,4 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- L'application communique exclusivement avec l'API : sans cette
+         permission, le build de release n'a aucun accès réseau. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+
     <application
         android:label="Commerce Mobile"
         android:name="${applicationName}"
