@@ -1,0 +1,17 @@
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: assets/branding/commerce_mobile_icon.png
+  min_sdk_android: 21
+  adaptive_icon_background: "#163B50"
+  adaptive_icon_foreground: assets/branding/commerce_mobile_mark.png
+  adaptive_icon_foreground_inset: 20
+  remove_alpha_ios: true
+  background_color_ios: "#163B50"
+  windows:
+    generate: true
+    image_path: assets/branding/commerce_mobile_icon.png
+    icon_size: 256
+  macos:
+    generate: true
+    image_path: assets/branding/commerce_mobile_icon.png

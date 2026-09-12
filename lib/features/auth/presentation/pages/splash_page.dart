@@ -27,19 +27,12 @@ class SplashPage extends GetView<SplashController> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Container(
-                width: 72,
-                height: 72,
-                decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(24),
-                  border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
-                ),
-                child: const Icon(
-                  Icons.storefront_rounded,
-                  color: Colors.white,
-                  size: 34,
-                ),
+              Image.asset(
+                'assets/branding/commerce_mobile_mark.png',
+                width: 136,
+                height: 136,
+                fit: BoxFit.contain,
+                excludeFromSemantics: true,
               ),
               const SizedBox(height: 22),
               Text(

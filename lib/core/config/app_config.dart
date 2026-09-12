@@ -2,6 +2,6 @@ class AppConfig {
   static const appName = 'Commerce Mobile';
   static const apiBaseUrl = String.fromEnvironment(
     'API_BASE_URL',
-    defaultValue: 'http://192.168.1.67:8000/api/mobile/v1',
+    defaultValue: 'https://gestioncommerciale-production.up.railway.app/api/mobile/v1',
   );
 }
